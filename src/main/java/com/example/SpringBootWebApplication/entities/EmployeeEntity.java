@@ -28,4 +28,5 @@ public class EmployeeEntity {
 
     LocalDate dateOfJoining;
 
+    Boolean isActive;
 }

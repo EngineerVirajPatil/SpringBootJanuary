@@ -26,25 +26,22 @@ public class EmployeeController {
 
     @GetMapping(path="/{id}")
     public EmployeeDTO getEmployeeByIdByPathVariable(@PathVariable Long id){
-       //return new EmployeeDTO(id,"Viraj","Viraj@gmail.com",33, LocalDate.of(2026,1,22),true);
-        //return employeeRepository.findById(id).orElse(null);
         return employeeService.findById(id);
     }
 
     @GetMapping
     public EmployeeDTO getEmployeeByIdByRequestParam(@RequestParam Long id){
-        return new EmployeeDTO(id,"Ruturaj","Ruturaj@gmail.com",28, LocalDate.of(2026,1,22),true);
+        return employeeService.findById(id);
     }
 
     @GetMapping(path="/getAllEmployees")
-    public List<EmployeeEntity> getAllEmployee(@RequestParam(required=false) Integer age,
+    public List<EmployeeDTO> getAllEmployee(@RequestParam(required=false) Integer age,
                                                @RequestParam(required=false) String name){
-       // return new EmployeeDTO(199L,"Ruturaj","Ruturaj@gmail.com",28, LocalDate.of(2026,1,22),true);
-        return employeeRepository.findAll();
+        return employeeService.findAll();
     }
 
     @PostMapping
-    public EmployeeEntity createEmployee(@RequestBody(required=false) EmployeeEntity employeeDTO){
-        return employeeRepository.save(employeeDTO);
+    public EmployeeDTO createEmployee(@RequestBody(required=false) EmployeeEntity employeeDTO){
+        return employeeService.save(employeeDTO);
     }
 }
